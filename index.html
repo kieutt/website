@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>So Sánh Hiệu Năng Giải Thuật Tìm Kiếm</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>So Sánh Hiệu Năng Giải Thuật Tìm Kiếm</h1>
+            <p class="subtitle">Trực quan hóa và đo lường hiệu năng của các thuật toán tìm kiếm phổ biến</p>
+        </header>
+
+        <div class="controls">
+            <div class="control-group">
+                <label for="arraySize">Kích thước mảng:</label>
+                <input type="range" id="arraySize" min="10" max="100" value="20" step="1">
+                <span id="arraySizeValue">20</span>
+            </div>
+
+            <div class="control-group">
+                <label for="searchValue">Giá trị cần tìm:</label>
+                <input type="number" id="searchValue" value="42" min="0" max="100">
+            </div>
+
+            <div class="control-group">
+                <button id="generateArray" class="btn btn-primary">Tạo Mảng Mới</button>
+                <button id="runAll" class="btn btn-success">Chạy Tất Cả</button>
+            </div>
+        </div>
+
+        <div class="array-display">
+            <h3>Mảng dữ liệu (đã sắp xếp):</h3>
+            <div id="arrayContainer" class="array-container"></div>
+        </div>
+
+        <div class="algorithms">
+            <div class="algorithm-card">
+                <h3>Linear Search</h3>
+                <p class="description">Tìm kiếm tuần tự từ đầu đến cuối mảng</p>
+                <div class="visualization" id="linearVis"></div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Thời gian:</span>
+                        <span class="stat-value" id="linearTime">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Số bước:</span>
+                        <span class="stat-value" id="linearSteps">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Độ phức tạp:</span>
+                        <span class="stat-value">O(n)</span>
+                    </div>
+                </div>
+                <button class="btn btn-run" onclick="runAlgorithm('linear')">Chạy</button>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>Binary Search</h3>
+                <p class="description">Chia đôi không gian tìm kiếm mỗi lần lặp</p>
+                <div class="visualization" id="binaryVis"></div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Thời gian:</span>
+                        <span class="stat-value" id="binaryTime">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Số bước:</span>
+                        <span class="stat-value" id="binarySteps">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Độ phức tạp:</span>
+                        <span class="stat-value">O(log n)</span>
+                    </div>
+                </div>
+                <button class="btn btn-run" onclick="runAlgorithm('binary')">Chạy</button>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>Jump Search</h3>
+                <p class="description">Nhảy qua các khối và tìm kiếm tuyến tính trong khối</p>
+                <div class="visualization" id="jumpVis"></div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Thời gian:</span>
+                        <span class="stat-value" id="jumpTime">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Số bước:</span>
+                        <span class="stat-value" id="jumpSteps">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Độ phức tạp:</span>
+                        <span class="stat-value">O(√n)</span>
+                    </div>
+                </div>
+                <button class="btn btn-run" onclick="runAlgorithm('jump')">Chạy</button>
+            </div>
+
+            <div class="algorithm-card">
+                <h3>Interpolation Search</h3>
+                <p class="description">Ước lượng vị trí dựa trên giá trị cần tìm</p>
+                <div class="visualization" id="interpolationVis"></div>
+                <div class="stats">
+                    <div class="stat">
+                        <span class="stat-label">Thời gian:</span>
+                        <span class="stat-value" id="interpolationTime">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Số bước:</span>
+                        <span class="stat-value" id="interpolationSteps">-</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Độ phức tạp:</span>
+                        <span class="stat-value">O(log log n)</span>
+                    </div>
+                </div>
+                <button class="btn btn-run" onclick="runAlgorithm('interpolation')">Chạy</button>
+            </div>
+        </div>
+
+        <div class="comparison-chart">
+            <h2>Biểu Đồ So Sánh</h2>
+            <canvas id="comparisonChart"></canvas>
+        </div>
+
+        <div class="info-section">
+            <h2>Thông Tin Chi Tiết</h2>
+            <div class="info-cards">
+                <div class="info-card">
+                    <h4>Linear Search (Tìm Kiếm Tuần Tự)</h4>
+                    <p><strong>Ưu điểm:</strong> Đơn giản, không cần mảng sắp xếp</p>
+                    <p><strong>Nhược điểm:</strong> Chậm với mảng lớn</p>
+                    <p><strong>Sử dụng:</strong> Mảng nhỏ hoặc chưa sắp xếp</p>
+                </div>
+                <div class="info-card">
+                    <h4>Binary Search (Tìm Kiếm Nhị Phân)</h4>
+                    <p><strong>Ưu điểm:</strong> Rất nhanh, hiệu quả với mảng lớn</p>
+                    <p><strong>Nhược điểm:</strong> Yêu cầu mảng đã sắp xếp</p>
+                    <p><strong>Sử dụng:</strong> Mảng lớn đã sắp xếp</p>
+                </div>
+                <div class="info-card">
+                    <h4>Jump Search (Tìm Kiếm Nhảy)</h4>
+                    <p><strong>Ưu điểm:</strong> Nhanh hơn Linear, ít phức tạp hơn Binary</p>
+                    <p><strong>Nhược điểm:</strong> Yêu cầu mảng sắp xếp, chậm hơn Binary</p>
+                    <p><strong>Sử dụng:</strong> Cân bằng giữa tốc độ và độ phức tạp</p>
+                </div>
+                <div class="info-card">
+                    <h4>Interpolation Search (Tìm Kiếm Nội Suy)</h4>
+                    <p><strong>Ưu điểm:</strong> Rất nhanh với dữ liệu phân bố đều</p>
+                    <p><strong>Nhược điểm:</strong> Kém hiệu quả với dữ liệu không đồng nhất</p>
+                    <p><strong>Sử dụng:</strong> Dữ liệu phân bố đều</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
